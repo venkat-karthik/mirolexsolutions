@@ -222,6 +222,47 @@ footer{position:relative;overflow:hidden;padding-top:clamp(3rem,6vh,5rem);border
 .cf3{max-width:none}.r2c{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}.cf select{background:rgba(255,255,255,.06);border:1px solid #2c4660;border-radius:8px;color:#fff;font:inherit;font-size:.95rem;padding:.75rem}.cf option{color:#000}.cf textarea{resize:vertical}
 .faq{margin-top:1.4vw}.faq details{border-top:1px solid rgba(255,255,255,.22);padding:1.1rem 0}.faq details:first-child{border-top:0;padding-top:.2rem}.faq summary{cursor:pointer;font-weight:650;font-size:1.05rem}.faq p{margin-top:.6rem;color:#d7e2ec;line-height:1.55;max-width:70ch}
 @media(max-width:800px){.f2{grid-template-columns:1fr 1fr;gap:1.6rem}.fq .btn{width:100%;text-align:center}.fbot{flex-direction:column;align-items:flex-start}.fbot .cr{text-align:left}.mg,.two,.pg3,.cg,.tg2,.r2c{grid-template-columns:1fr}.ti{min-height:200px}.sp-sec{padding:8vh 4vw}}
+
+/* === Polish: Nav responsiveness, balanced typography, high-contrast bold white text === */
+html{scroll-behavior:smooth}
+nav{z-index:1000;pointer-events:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 4vw 14px;font-size:.9rem;font-weight:600;transition:color .25s,background-color .25s,backdrop-filter .25s}
+nav.dk{color:#fff;background:rgba(7,26,46,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+nav ul{gap:.5rem;align-items:center}
+nav ul a{display:inline-block;padding:.45rem .85rem;border-radius:99px;transition:background-color .2s,color .2s}
+nav ul a:hover{background:rgba(255,255,255,.14)}
+nav a[aria-current]{border-bottom:2px solid var(--box);padding-bottom:.4rem;border-radius:8px 8px 0 0;background:rgba(255,90,31,.18)}
+.hcopy h1{font-size:clamp(2rem,4.4vw,3.8rem);font-weight:700}
+.hcopy p{font-weight:600}
+.hl{font-size:clamp(2.8rem,9.5vw,8rem)}
+.hsub b{font-size:clamp(1.25rem,2.6vw,2.2rem);font-weight:700}
+#story h2{font-size:clamp(1.7rem,3.6vw,3.2rem);font-weight:700}
+#story p{font-weight:600;text-shadow:0 2px 18px rgba(4,14,28,.7)}
+#clarity h2,#flow h2,#route h2,#how h2,#cards h2{font-size:clamp(1.75rem,3.4vw,3.1rem);font-weight:700}
+.stp b{font-size:2rem}
+.stp h3{font-weight:700}
+.stp p{font-weight:600;color:#eef3f8;text-shadow:0 2px 16px rgba(4,14,28,.7)}
+.stats b{font-size:clamp(1.8rem,3.6vw,3.2rem)}
+.row h3{font-size:clamp(2.2rem,5.2vw,4.6rem);font-weight:700;font-stretch:92%}
+.row p{font-weight:600;color:#fff;text-shadow:0 2px 16px rgba(4,14,28,.75)}
+.row .bg::after{background:linear-gradient(90deg,rgba(5,10,18,.86),rgba(5,10,18,.48))}
+.card::after{background:linear-gradient(transparent 25%,rgba(4,14,28,.92))}
+.card h3{font-size:clamp(1.35rem,2.1vw,1.9rem);font-weight:700}
+.card p{font-weight:600;color:#f0f4f8}
+.mr{font-size:clamp(1.8rem,4.2vw,3.8rem)}
+#work h2{font-size:clamp(2.2rem,5.2vw,4.4rem);font-weight:750;line-height:1;margin-bottom:5vh}
+.post h3{font-weight:700}
+#work .post span,.post span{font-weight:600;color:#eef3f8;text-shadow:0 2px 14px rgba(4,14,28,.65)}
+#bgfx .shade{opacity:.48}
+body[data-bg=sun] #bgfx .shade{opacity:.66!important}
+.sh h1,.sh h2{font-size:clamp(2rem,4.2vw,3.6rem);font-weight:700}
+.sh p{font-weight:600;color:#f0f5fa;text-shadow:0 2px 16px rgba(4,14,28,.7)}
+.pc h3{font-weight:700}
+.pc p{font-weight:500;color:#e6eff7}
+.sec2{font-size:clamp(1.5rem,2.6vw,2.2rem);font-weight:700}
+.cta h2{font-size:clamp(1.4rem,2.5vw,2.1rem);font-weight:700}
+.tx h3{font-size:clamp(1.25rem,1.9vw,1.65rem);font-weight:700}
+.ci p{font-weight:600;color:#eef3f8}
+
 </style>
 </head>
 <body>
@@ -322,22 +363,22 @@ document.getElementById('chf').addEventListener('submit',function(e){e.preventDe
 if(typeof gsap==='undefined')return;
 root.classList.add('js');gsap.registerPlugin(ScrollTrigger);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=innerWidth>800,mob=!wide;
-if(typeof Lenis!=='undefined'&&!reduce){var L=new Lenis({lerp:.085});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){L.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+if(typeof Lenis!=='undefined'&&!reduce){var L=new Lenis({lerp:.14,smoothWheel:true});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){L.raf(t*1000)});gsap.ticker.lagSmoothing(0);
 document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();L.scrollTo(t)}})})}
 var h2=document.querySelector('#story h2');
 h2.innerHTML=h2.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
 /* hero */
 gsap.set('.l i',{yPercent:118});gsap.set('.hbar',{scaleX:0});gsap.set('.hsub',{opacity:0,y:24});
-gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:mob?'+=240%':'+=300%',scrub:.7,pin:true},defaults:{ease:'none'}})
+gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:mob?'+=240%':'+=300%',scrub:.35,pin:true},defaults:{ease:'none'}})
 .to('.hcopy',{y:-110,opacity:0,duration:.22},0)
 .to('.hc',{y:function(i){return -innerHeight*(.55+i*.2)},rotation:function(i){return i%2?9:-9},duration:.6},.04)
 .to('.hsky,.hsun',{scale:1.18,duration:1.1},0).to('.cf2',{yPercent:22,duration:.7},.1).to('.cb',{yPercent:-25,duration:.8},.1)
 .to('.l i',{yPercent:0,stagger:.045,duration:.2,ease:'power3.out'},.42)
 .to('.hbar',{scaleX:1,duration:.18},.72).to('.hsub',{opacity:1,y:0,duration:.2},.8).to({},{duration:.3});
-gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:'+=240%',scrub:.7,pin:true},defaults:{ease:'none'}})
+gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:'+=240%',scrub:.35,pin:true},defaults:{ease:'none'}})
 .fromTo('.w',{opacity:.12},{opacity:1,stagger:.08,duration:.35},0).fromTo('.door',{x:'110vw'},{x:0,stagger:.16,duration:.5},.1).fromTo('.door i',{xPercent:12},{xPercent:-12,duration:1.1},0)
 .fromTo('#story p',{opacity:0,y:30},{opacity:1,y:0,duration:.3},.72).to({},{duration:.3});
-var fs=gsap.timeline({scrollTrigger:{trigger:'.fl',start:'top 70%',end:'bottom 45%',scrub:.6},defaults:{ease:'none'}});
+var fs=gsap.timeline({scrollTrigger:{trigger:'.fl',start:'top 70%',end:'bottom 45%',scrub:.35},defaults:{ease:'none'}});
 fs.to('.ln i',{scaleX:1,duration:1},0).to('.ln u',{left:'calc(100% - 22px)',duration:1},0);
 if(wide)gsap.utils.toArray('.stp div').forEach(function(d,i){fs.to(d,{opacity:1,duration:.15},i*.3)});
 /* route: travelling camera */
@@ -347,7 +388,7 @@ function foc(k,s){var W=innerWidth,H=W*1693/3840,off=(innerHeight-H)/2,p=PT[k];s
 function cam(k,s){return{x:function(){return foc(k,s).x},y:function(){return foc(k,s).y},scale:function(){return foc(k,s).scale}}}
 var c0=foc('in',2.4);gsap.set(mi,{x:c0.x,y:c0.y,scale:c0.scale});
 gsap.set('.rt',{strokeDasharray:1,strokeDashoffset:1});gsap.set('.pt',{opacity:0});gsap.set(ci[0],{opacity:1});
-var rt=gsap.timeline({scrollTrigger:{trigger:'#route',start:'top top',end:mob?'+=380%':'+=440%',scrub:.8,pin:true,invalidateOnRefresh:true,onRefresh:lay,onToggle:function(s){act=s.isActive;if(act)requestAnimationFrame(tick)}},defaults:{ease:'none'}});
+var rt=gsap.timeline({scrollTrigger:{trigger:'#route',start:'top top',end:mob?'+=380%':'+=440%',scrub:.4,pin:true,invalidateOnRefresh:true,onRefresh:lay,onToggle:function(s){act=s.isActive;if(act)requestAnimationFrame(tick)}},defaults:{ease:'none'}});
 var act=false,flows=[];
 function draw(sel,s,d){var el=document.querySelector(sel),o={v:0},len=el.getTotalLength();rt.to(o,{v:1,duration:d,onUpdate:function(){el.style.strokeDashoffset=1-o.v}},s);var col=el.classList.contains('rb')?'#2fd6a4':'#ff9a3c';for(var i=0;i<2;i++){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',9);c.setAttribute('fill',col);c.setAttribute('opacity',0);document.getElementById('pg').appendChild(c);flows.push({el:el,o:o,c:c,len:len,ph:i*.5+Math.random()*.2})}}
 function cap(i,s,e){if(i>0)rt.fromTo(ci[i],{opacity:0,y:18},{opacity:1,y:0,duration:.3},s);if(i<4)rt.to(ci[i],{opacity:0,duration:.25},e)}
@@ -363,7 +404,7 @@ addEventListener('resize',lay);
 /* rows, cards, reveals */
 if(wide){gsap.utils.toArray('.row').forEach(function(r){gsap.to(r.querySelector('.bg'),{clipPath:'inset(0 0 0% 0)',ease:'none',scrollTrigger:{trigger:r,start:'top 88%',end:'top 38%',scrub:true}})});
  var tr=document.querySelector('.track');
- var tw=gsap.to(tr,{x:function(){return -(tr.scrollWidth-innerWidth)},ease:'none',scrollTrigger:{trigger:'#cards',start:'top top',end:function(){return '+='+(tr.scrollWidth-innerWidth)},pin:true,scrub:.6,invalidateOnRefresh:true}});
+ var tw=gsap.to(tr,{x:function(){return -(tr.scrollWidth-innerWidth)},ease:'none',scrollTrigger:{trigger:'#cards',start:'top top',end:function(){return '+='+(tr.scrollWidth-innerWidth)},pin:true,scrub:.35,invalidateOnRefresh:true}});
  gsap.utils.toArray('.card i').forEach(function(i){gsap.fromTo(i,{xPercent:-9},{xPercent:9,ease:'none',scrollTrigger:{trigger:i.parentNode,containerAnimation:tw,start:'left right',end:'right left',scrub:true}})});}
 gsap.utils.toArray('.post .ph i').forEach(function(i){gsap.fromTo(i,{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:i.parentNode,start:'top bottom',end:'bottom top',scrub:true}})});
 gsap.fromTo('.fphoto i',{yPercent:-10},{yPercent:10,ease:'none',scrollTrigger:{trigger:'.fphoto',start:'top bottom',end:'bottom top',scrub:true}});
@@ -373,7 +414,7 @@ document.querySelectorAll('.sh,.mg>.pc,.two>.pc,.tli,.pg3>.pc,.cta,.act,.cg>.pc,
 ScrollTrigger.batch('.rv2',{start:'top 92%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:.9,stagger:.1,ease:'power3.out',overwrite:true})}});
 var bs=function(sel,o,tr,s,e,k){var v={opacity:o,ease:'none',scrollTrigger:{trigger:tr,start:s,end:e,scrub:true}};if(k)v.immediateRender=false;gsap.to(sel,v)};
 bs('#bgfx .b1',0,'#flow','top 70%','bottom 40%');bs('#bgfx .b2',1,'#flow','top 70%','bottom 40%');
-bs('#bgfx .shade',.58,'#route','top 90%','top 30%');bs('#bgfx .shade',.4,'#work','top 90%','top 30%',1);
+bs('#bgfx .shade',.62,'#story','top 95%','top 30%');bs('#bgfx .shade',.4,'#work','top 90%','top 30%',1);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ScrollTrigger.refresh()});
 addEventListener('load',function(){ScrollTrigger.refresh();navCheck()});
 })();
