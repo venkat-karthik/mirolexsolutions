@@ -376,8 +376,6 @@ document.getElementById('chf').addEventListener('submit',function(e){e.preventDe
 if(typeof gsap==='undefined')return;
 root.classList.add('js');gsap.registerPlugin(ScrollTrigger);
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,wide=innerWidth>800,mob=!wide;
-if(typeof Lenis!=='undefined'&&!reduce){var L=new Lenis({lerp:.14,smoothWheel:true});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){L.raf(t*1000)});gsap.ticker.lagSmoothing(0);
-document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();L.scrollTo(t)}})})}
 var h2=document.querySelector('#story h2');
 h2.innerHTML=h2.textContent.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
 /* hero */
