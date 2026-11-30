@@ -265,7 +265,25 @@ body[data-bg=sun] #bgfx .shade{opacity:.66!important}
 
 
 body[data-bg=sun] #bgfx .b1{opacity:0}body[data-bg=sun] #bgfx .b2{opacity:1}body[data-bg=sun] #bgfx .shade{opacity:.66!important}
-.sp{position:relative;padding:18vh 4vw 10vh;color:#fff}.sh{margin-bottom:5vh}@media(max-width:800px){.sp{padding-top:21vh}}</style>
+.sp{position:relative;padding:18vh 4vw 10vh;color:#fff}.sh{margin-bottom:5vh}@media(max-width:800px){.sp{padding-top:21vh}}
+.sp{padding:clamp(115px,16vh,160px) 4vw 10vh!important}
+.cg{align-items:stretch}
+.fcard{display:flex;flex-direction:column;justify-content:space-between;background:rgba(13,34,56,.88);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.fcard h3{font-size:1.55rem;margin-bottom:.35rem}
+.fsub{margin:0 0 1.4rem!important;font-size:.92rem!important;color:#b8c8d8!important}
+.cf3{gap:1.1rem}
+.cf3 label{gap:.45rem;font-size:.82rem;font-weight:600;color:#d0dce8}
+.cf3 input,.cf3 select,.cf3 textarea{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.18);border-radius:10px;color:#fff;font:inherit;font-size:.95rem;padding:.8rem .95rem;transition:border-color .2s,background-color .2s,box-shadow .2s}
+.cf3 input::placeholder,.cf3 textarea::placeholder{color:#7f95aa}
+.cf3 input:hover,.cf3 select:hover,.cf3 textarea:hover{border-color:rgba(255,255,255,.32)}
+.cf3 input:focus,.cf3 select:focus,.cf3 textarea:focus{outline:none;border-color:var(--box);background:rgba(255,255,255,.11);box-shadow:0 0 0 3px rgba(255,90,31,.22)}
+.cf3 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d0dce8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem;cursor:pointer}
+.factions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:.3rem}
+.factions .btn{padding:.9rem 1.6rem;font-size:.9rem;font-weight:700}
+.btn-wa{background:#25d366!important;color:#06281a!important;border:0;border-radius:99px;padding:.9rem 1.5rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:transform .2s,filter .2s}
+.btn-wa:hover{transform:scale(1.04);filter:brightness(1.06)}
+
+</style>
 </head>
 <body data-bg="sun">
 <div id="bgfx" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="bc"></i><b class="shade"></b><b class="dk2"></b></div>
@@ -281,15 +299,19 @@ body[data-bg=sun] #bgfx .b1{opacity:0}body[data-bg=sun] #bgfx .b2{opacity:1}body
    <a class="act" href="tel:+14372176266"><span>Call Canada<small>+1 437 217 6266</small></span><em>Call</em></a>
    <div class="pc"><h3>Hyderabad office</h3><p>187, Guru Krupa Building, Green Hills Road, Near Khaitlapur Flyover, KPHB Phase 15, Hyderabad, Telangana 500072<br>Monday to Friday, 9:00 AM to 7:00 PM IST. Closed on weekends.</p></div>
   </div>
-  <div class="pc">
-   <h3>Send us a request</h3>
-   <form class="cf cf3" id="cf">
-    <div class="r2c"><label>Name<input name="n" required autocomplete="name"></label><label>Email<input type="email" name="e" required autocomplete="email"></label></div>
-    <div class="r2c"><label>Company<input name="c" autocomplete="organization"></label><label>I want to<select name="t"><option>Source from India</option><option>Find buyers for my products</option><option>Not sure yet</option></select></label></div>
-    <label>Tell us more<textarea name="m" rows="5" required></textarea></label>
-    <button class="btn" type="submit">Send request</button>
-   </form>
-   <p class="ok" id="ok" hidden>Your email app should open with the message ready. You can also use WhatsApp.</p>
+  <div class="pc fcard">
+   <div>
+    <h3>Send us a request</h3>
+    <p class="fsub">Share your product, volume, or target market. We typically reply within one business day.</p>
+    <form class="cf cf3" id="cf">
+     <div class="r2c"><label>Name *<input name="n" required autocomplete="name" placeholder="Your full name"></label><label>Email *<input type="email" name="e" required autocomplete="email" placeholder="you@company.com"></label></div>
+     <div class="r2c"><label>Company<input name="c" autocomplete="organization" placeholder="Company name (optional)"></label><label>Phone / WhatsApp<input name="p" type="tel" autocomplete="tel" placeholder="+91 / +1 / WhatsApp number"></label></div>
+     <div class="r2c"><label>I want to<select name="t"><option>Source from India</option><option>Find buyers for my products</option><option>Regulatory / paperwork guidance</option><option>Not sure yet</option></select></label><label>Industry<select name="ind"><option>Moulds and tooling</option><option>Fragrances and raw materials</option><option>Dyes and colours</option><option>Agro chemicals</option><option>Household cleaning chemicals</option><option>Other industry</option></select></label></div>
+     <label>Tell us more *<textarea name="m" rows="4" required placeholder="Product specs, estimated quantity, target country, or timeline..."></textarea></label>
+     <div class="factions"><button class="btn" type="submit">Send via Email</button><button class="btn-wa" id="cf-wa" type="button">Send via WhatsApp</button></div>
+    </form>
+   </div>
+   <p class="ok" id="ok" hidden>Your message is ready. You can also reach us directly on WhatsApp anytime.</p>
   </div>
  </div>
  <h2 class="sec2">Questions, answered</h2>
@@ -323,7 +345,7 @@ tg.onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'da
 var nav=document.querySelector('nav');
 function navCheck(){var d=root.dataset.theme==='dark';if((function(h){return h?h.getBoundingClientRect().bottom<=60:true})(document.getElementById('hero')))d=true;nav.classList.toggle('dk',d)}
 addEventListener('scroll',navCheck,{passive:true});navCheck();
-(document.getElementById('cf')||document.createElement('i')).addEventListener('submit',function(e){e.preventDefault();var f=e.target;var b='Name: '+f.n.value+'\nEmail: '+f.e.value+(f.t?'\nInterest: '+f.t.value:'')+(f.c&&f.c.value?'\nCompany: '+f.c.value:'')+'\n\n'+f.m.value;location.href='mailto:krishna@mirolexsolutions.com?subject='+encodeURIComponent('Request from '+f.n.value)+'&body='+encodeURIComponent(b);document.getElementById('ok').hidden=false});
+(function(){var cf=document.getElementById('cf');if(!cf)return;function msg(){return 'Name: '+cf.n.value+'\nEmail: '+cf.e.value+(cf.c&&cf.c.value?'\nCompany: '+cf.c.value:'')+(cf.p&&cf.p.value?'\nPhone: '+cf.p.value:'')+(cf.t?'\nInterest: '+cf.t.value:'')+(cf.ind?'\nIndustry: '+cf.ind.value:'')+'\n\n'+cf.m.value}cf.addEventListener('submit',function(e){e.preventDefault();location.href='mailto:krishna@mirolexsolutions.com?subject='+encodeURIComponent('Request from '+cf.n.value)+'&body='+encodeURIComponent(msg());document.getElementById('ok').hidden=false});var wa=document.getElementById('cf-wa');if(wa)wa.addEventListener('click',function(){if(!cf.reportValidity())return;window.open('https://wa.me/919014927817?text='+encodeURIComponent(msg()),'_blank','noopener');document.getElementById('ok').hidden=false})})();
 var chp=document.getElementById('chp'),chb=document.getElementById('chb'),chl=document.getElementById('chl'),hist=[];
 chb.onclick=function(){var o=chp.hidden;chp.hidden=!o;chb.setAttribute('aria-expanded',o);if(o)document.getElementById('chi').focus()};
 function say(c,t){var p=document.createElement('p');p.className=c;p.textContent=t;chl.appendChild(p);chl.scrollTop=chl.scrollHeight;return p}
