@@ -1,0 +1,10 @@
+﻿/* Mirolex Solutions - all image variables (shared across pages) */
+:root{--navy:#071a2e;--fog:#eef1f3;--ink:#0a1624;--box:#ff5a1f;color-scheme:light;
+--skyb:url(../images/skyb.webp);--skys:url(../images/skys.webp);--skyw:url(../images/skyw.webp);--cld:url(../images/cld.webp);
+--b1:url(../images/b1.webp);--b2:url(../images/b2.webp);--b3:url(../images/b3.webp);--bg1:url(../images/bg1.webp);--bg2:url(../images/bg2.webp);--bg3:url(../images/bg3.webp);
+--g1:url(../images/g1.webp);--g2:url(../images/g2.webp);--g3:url(../images/g3.webp);--g4:url(../images/g4.webp);
+--s1:url(../images/s1.webp);--s2:url(../images/s2.webp);--s3:url(../images/s3.webp);--s4:url(../images/s4.webp);
+--hin:url(../images/hin.webp);--har:url(../images/har.webp);--heg:url(../images/heg.webp);--hmy:url(../images/hmy.webp);--hca:url(../images/hca.webp);
+--imp:url(../images/imp.webp);--exp:url(../images/exp.webp);--frt:url(../images/frt.webp);--foot:url(../images/foot.webp);--mapi:url(../images/mapi.webp);
+--sea:url(../images/sea.webp);--fogi:url(../images/fogi.webp);--shipi:url(../images/shipi.webp);--port:url(../images/port.webp);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
