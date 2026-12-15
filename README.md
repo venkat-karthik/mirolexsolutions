@@ -1,51 +1,67 @@
 # Mirolex Solutions
 
-Multi-page website for **Mirolex Solutions** — an international sourcing and matchmaking partner connecting Indian suppliers with global buyers across Latin America, Egypt, Malaysia, and beyond.
-
-## Overview
-
-Mirolex Solutions acts as the bridge between vetted manufacturers in India and overseas buyers. The website is built as a connected 4-page static HTML application with shared navigation, a compact footer, embedded WebP assets, smooth scrolling, and scroll-driven animations.
+Multi-page website for **Mirolex Solutions** — an international sourcing and B2B matchmaking partner connecting suppliers and buyers worldwide, with strong operational expertise in India and Latin America.
 
 ## Pages & Features
 
 - **Home (`index.html`)**
-  - **Hero & Story (`#hero`, `#story`)** — Full-viewport animated hero and story sequence powered by GSAP `ScrollTrigger` and `Lenis`, with a persistent Light/Dark mode toggle (`localStorage` key `mx-theme`).
-  - **Clarity & Process (`#clarity`, `#flow`)** — Clear positioning ("we are the bridge, not the ship") and a 4-step animated matchmaking timeline.
-  - **Global Route Map (`#route`)** — Interactive scroll-driven SVG world map highlighting trade routes between India, Argentina/Latin America, Egypt, Malaysia, and Canada.
-  - **Services & Industries (`#how`, `#cards`, `#mq`)** — Supplier and product sourcing, international matchmaking, business setup advisory, legal/regulatory guidance, and an industry marquee.
-  - **Our Work Preview (`#work`)** — Featured project summaries linking to `our-work.html`.
-- **Markets (`markets.html`)** — Regional coverage cards (India, Argentina & Latin America, Egypt, Malaysia, Canada, and planned China/Argentina offices) plus a two-way trade breakdown.
-- **Our Work (`our-work.html`)** — Chronological project timeline and **Clients & Partners** cards (Querclor, Vasantha Tools Craft, PR Molds).
-- **Contact (`contact.html`)** — Direct WhatsApp, phone, and email actions, Hyderabad office details, an inquiry form (`#cf`), and an expandable FAQ accordion.
-- **Floating Assistant & WhatsApp** — Present across all pages, with a built-in FAQ assistant widget (supports an optional `window.MIROLEX_CHAT_URL` endpoint).
+  - **Hero (`#hero`)** — Vibrant sky backdrop with drifting clouds, floating product cards (`--g1`..`--g4`), and GSAP ScrollTrigger `MIROLEX Solutions` reveal on desktop (`> 800px`) plus floating/falling mobile reveal (`<= 800px`).
+  - **Introduction & Story (`#intro`, `#story`)** — Two-way matchmaking pillars (`Evaluated Introductions`, `English & Spanish Communication`, `Direct Commercial Ownership`), *"Indian products deserve a global market."* story doors, and founder overview.
+  - **Clarity & Flow (`#clarity`, `#flow`)** — Clear positioning (*"we are the bridge, not the ship"*) and a 4-step matchmaking track.
+  - **Global Route Map (`#route`)** — Scroll-driven SVG route map connecting India (Hyderabad), Argentina, Malaysia, and Toronto (Canada).
+  - **Services, Cards & Global Footprint (`#how`, `#cards`, `#markets-preview`, `#work`, `#newsletter`)** — Source / Match / Support rows, 4 support cards, regional cards, Our Work preview, and newsletter validation block.
+- **Services (`services.html`)** — Bright sky hero with 3 pillar blades, interactive `#pillar-spotlight` tab switcher (`01 Source`, `02 Match`, `03 Support`), Business Setup & Compliance cards, 4-step process track, and **Industries We Work Across** (`#industries`).
+- **Markets (`markets.html`)** — Night-sky command hero with corridor quick pills, interactive World Corridor Explorer (`#corridor-explorer`) filtering the SVG map & detail console, mobile horizontal swipe carousel with 6 progress dots, and two-way buyer/supplier sections.
+- **Our Work (`our-work.html`)** — Sunset twilight editorial hero collage, documented case-study dossiers (`Project 01` Completed, `Project 02` In Progress, `Project 03` Suppliers across Asia and Latin America — In Progress), and verified partner cards (`Querclor`, `Vasantha Tools Craft`, `PR Molds`).
+- **Contact (`contact.html`)** — Direct WhatsApp, Book a call, Email, and India/Canada phone tiles, Hyderabad office details, `#cf` Email + WhatsApp enquiry form, and expandable FAQ accordion.
+- **Global UI** — Persistent Light/Dark theme icon toggle (`mx-theme`), transparent-top navbar with mobile hamburger drawer (`<= 800px`), floating WhatsApp badge, and **Ask Mirolex** FAQ assistant (supports `window.MIROLEX_CHAT_URL` backend integration).
 
-## Project Structure
+## Architecture
 
 ```text
 .
-├── index.html      # Home page (hero, story, route map, services, industries, work preview)
-├── markets.html    # Markets & regional coverage page
-├── our-work.html   # Project timeline & clients/partners page
-├── contact.html    # Contact actions, inquiry form & FAQ page
-└── README.md       # Project documentation
+├── index.html
+├── services.html
+├── markets.html
+├── our-work.html
+├── contact.html
+├── css/
+│   ├── variables.css    # Design tokens, semantic surfaces, z-index scale, WebP URLs
+│   ├── base.css         # Reset, typography, navbar, mobile drawer, footer, floating widgets
+│   ├── components.css   # Buttons, bands, sub-hero, cards, chips, CTAs, newsletter, industry grid
+│   ├── responsive.css   # Breakpoints (1080..350px), mobile swipe carousel, reduced-motion
+│   └── {index,services,markets,our-work,contact}.css
+├── js/
+│   ├── core/
+│   │   ├── theme.js         # Dark/light persistence & icon toggle
+│   │   ├── navigation.js    # Sticky scroll navbar, mobile drawer, anchor smooth scroll
+│   │   ├── chat.js          # Floating Ask Mirolex assistant & close controls
+│   │   └── lifecycle.js     # IntersectionObserver lazy backgrounds, visibility, bfcache, resize
+│   ├── components/
+│   │   └── forms.js         # Contact form (Email + WhatsApp) & newsletter validation
+│   ├── animations/
+│   │   └── animation-manager.js
+│   └── pages/
+│       └── {home,services,markets,our-work,contact}.js
+├── images/                  # WebP imagery & favicon.png
+├── tests/
+│   └── smoke.py             # Playwright layout, interaction & content regression suite
+└── README.md
 ```
 
-## Running Locally
+## Running Locally & Testing
 
-Serve the directory with any static HTTP server:
+Start any local HTTP server in the project root:
 
 ```bash
-python3 -m http.server 8765
+python -m http.server 3000
 ```
 
-Then open [http://localhost:8765/](http://localhost:8765/) in your browser.
+Run the Playwright smoke suite against the running server:
 
-## Tech Stack
-
-- **HTML5 & CSS3** (responsive grid/flex layouts, CSS custom properties, embedded WebP data URIs)
-- **GSAP 3.12.5 + ScrollTrigger** (scroll-driven animations and batch reveals)
-- **Lenis 1.1.13** (smooth scrolling)
-- **Google Fonts** (`Archivo`)
+```bash
+python tests/smoke.py http://localhost:3000
+```
 
 ## Contact
 
