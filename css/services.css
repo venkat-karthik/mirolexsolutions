@@ -1,0 +1,295 @@
+/* Mirolex Solutions — Services page styles (services.html) */
+
+.hero-services .sub-hero-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(18, 92, 178, 0.12) 60%, rgba(7, 26, 46, 0.42) 100%);
+}
+
+[data-theme="dark"] .hero-services .sub-hero-scrim {
+  background: linear-gradient(180deg, rgba(7, 26, 46, 0.48) 0%, rgba(7, 26, 46, 0.78) 100%);
+}
+
+.hero-services-in {
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+}
+
+body.subpage .hero-services .btn.ghost {
+  background: rgba(255, 255, 255, 0.34);
+  border-color: rgba(7, 26, 46, 0.38);
+  color: #071a2e;
+}
+
+[data-theme="dark"] body.subpage .hero-services .btn.ghost {
+  background: rgba(7, 26, 46, 0.45);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.hero-blades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.hero-blade {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem 0.9rem;
+  aspect-ratio: 3 / 4.3;
+  border-radius: 18px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 20px 42px rgba(5, 22, 42, 0.28);
+  color: #ffffff;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.hero-blade:nth-child(2) {
+  transform: translateY(-16px);
+}
+
+.hero-blade:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 52px rgba(5, 22, 42, 0.42);
+}
+
+.hero-blade:nth-child(2):hover {
+  transform: translateY(-22px);
+}
+
+.hero-blade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 28%, rgba(5, 18, 34, 0.88) 100%);
+}
+
+.hero-blade span,
+.hero-blade strong {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-blade span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ff9a3c;
+}
+
+.hero-blade strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0.15rem;
+}
+
+/* Interactive Pillar Tabs & Spotlight Card */
+.pillar-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.pillar-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #dbe6f2;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pillar-tab span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ff9a3c;
+}
+
+.pillar-tab:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.pillar-tab.is-active {
+  background: var(--box);
+  border-color: var(--box);
+  color: #ffffff;
+}
+
+.pillar-tab.is-active span {
+  color: #ffffff;
+}
+
+.pillar-spotlight {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(12, 35, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 22px 52px rgba(2, 10, 22, 0.45);
+}
+
+.pillar-spotlight.is-open .pillar-copy {
+  animation: pillarSwap 0.28s ease-out;
+}
+
+@keyframes pillarSwap {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pillar-media {
+  position: relative;
+  min-height: 300px;
+  background-size: cover;
+  background-position: center;
+  background-color: #0e2844;
+  transition: background-image 0.35s ease;
+}
+
+.pillar-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, rgba(7, 26, 46, 0.72));
+}
+
+.svc-num {
+  position: absolute;
+  z-index: 2;
+  left: 1.1rem;
+  bottom: 0.9rem;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(7, 26, 46, 0.72);
+  padding: 0.28rem 0.65rem;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pillar-copy {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.pillar-copy h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pillar-copy p {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #d6e2ef;
+}
+
+.pillar-copy ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.pillar-copy li {
+  position: relative;
+  padding-left: 1.35rem;
+  font-size: 0.92rem;
+  color: #eaf1f8;
+}
+
+.pillar-copy li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #2fd6a4;
+}
+
+.pillar-foot {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.pillar-note {
+  font-size: 0.82rem;
+  color: #9eb5cc;
+}
+
+/* 4-step Process Grid */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.4rem);
+}
+
+.step-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-card b {
+  display: inline-block;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--box);
+  margin-bottom: 0.5rem;
+}
+
+.step-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.45rem;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+@media (max-width: 1024px) {
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .hero-blade:nth-child(2) { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .steps-grid { grid-template-columns: 1fr; }
+  .hero-blades { gap: 0.55rem; }
+  .hero-blade { aspect-ratio: 3 / 3.6; padding: 0.65rem; }
+  .hero-blade strong { font-size: 0.88rem; }
+}
