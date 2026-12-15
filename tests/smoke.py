@@ -1,6 +1,7 @@
 """Automated Playwright verification suite for Mirolex Solutions static pages."""
 import pathlib
 import sys
+from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -68,11 +69,41 @@ def run(base_url: str) -> None:
         page.click('.pillar-tab[data-pillar="1"]')
         if page.inner_text('#pillar-title') != 'International Matchmaking':
             failures.append('Services pillar tab did not switch spotlight card')
+        if 'interest=' not in (page.get_attribute('#pillar-cta', 'href') or ''):
+            failures.append('Services pillar CTA did not update contextual interest query')
 
         page.goto(f'{base_url}/markets.html', wait_until='domcontentloaded')
         page.click('.corridor-btn[data-corridor="malaysia"]')
         if page.get_attribute('#markets-map', 'data-active') != 'malaysia':
             failures.append('Markets corridor button did not activate Malaysia map filter')
+
+        # 4. Contextual WhatsApp, mailto & enquiry query links
+        for name in PAGES:
+            page.goto(f'{base_url}/{name}', wait_until='domcontentloaded')
+            wa_hrefs = page.evaluate(
+                'Array.from(document.querySelectorAll("a[href*=\\"wa.me\\"]:not(.nav-drawer-cta)")).map(a => a.href)'
+            )
+            wa_texts = []
+            for href in wa_hrefs:
+                qs = parse_qs(urlparse(href).query)
+                txt = (qs.get('text') or [''])[0].strip()
+                if not txt:
+                    failures.append(f'Missing WhatsApp ?text= on {name}: {href}')
+                wa_texts.append(txt)
+            if len(wa_texts) != len(set(wa_texts)):
+                failures.append(f'Duplicate WhatsApp preset text found on {name}')
+
+            mail_hrefs = page.evaluate(
+                'Array.from(document.querySelectorAll("a[href^=\\"mailto:\\"]")).map(a => a.href)'
+            )
+            for href in mail_hrefs:
+                qs = parse_qs(urlparse(href).query)
+                if not (qs.get('subject') or [''])[0].strip() or not (qs.get('body') or [''])[0].strip():
+                    failures.append(f'Missing mailto subject/body preset on {name}: {href}')
+
+        page.goto(f'{base_url}/contact.html?interest=Seek+regulatory+or+documentation+guidance', wait_until='domcontentloaded')
+        if page.eval_on_selector('#cf select[name="t"]', 'el => el.value') != 'Seek regulatory or documentation guidance':
+            failures.append('contact.html did not pre-select interest option from query string')
 
         # Mobile hamburger drawer + swipe dots
         page.set_viewport_size({'width': 390, 'height': 844})

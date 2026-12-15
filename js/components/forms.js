@@ -6,6 +6,30 @@
   /* ── Contact Form (#cf) ─────────────────────────────────────────────── */
   var cf = document.getElementById('cf');
   if (cf) {
+    (function hydrateFromQuery() {
+      if (typeof URLSearchParams !== 'function') return;
+      var params = new URLSearchParams(window.location.search);
+
+      function selectOption(sel, raw) {
+        if (!sel || !raw) return;
+        var needle = raw.trim().toLowerCase();
+        var opts = Array.prototype.slice.call(sel.options);
+        var match = opts.find(function (o) {
+          return (o.value || o.text).trim().toLowerCase() === needle;
+        }) || opts.find(function (o) {
+          return (o.value || o.text).toLowerCase().indexOf(needle) !== -1;
+        });
+        if (match) sel.value = match.value || match.text;
+      }
+
+      var interest = params.get('interest') || params.get('topic');
+      if (interest) selectOption(cf.t, interest);
+      var industry = params.get('industry');
+      if (industry) selectOption(cf.ind, industry);
+      var market = params.get('market');
+      if (market && cf.market && !cf.market.value) cf.market.value = market;
+    })();
+
     function buildMessage() {
       return 'Name: ' + cf.n.value +
         '\nEmail: ' + cf.e.value +

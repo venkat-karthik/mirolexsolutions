@@ -7,6 +7,7 @@
       title: 'Supplier & Product Sourcing',
       desc: 'Identify and evaluate suitable suppliers and products based on your business requirements.',
       cta: 'Discuss Sourcing',
+      href: 'contact.html?interest=Find%20suppliers%20for%20my%20business',
       items: [
         'Requirement discovery across product specs and volume',
         'Supplier identification and capability evaluation',
@@ -19,6 +20,7 @@
       title: 'International Matchmaking',
       desc: 'Connect buyers and suppliers through relevant international business introductions.',
       cta: 'Explore Introductions',
+      href: 'contact.html?interest=Explore%20international%20sourcing%20opportunities',
       items: [
         'Targeted outreach across India, Latin America, Malaysia, and beyond',
         'Bilingual alignment in English and Spanish',
@@ -31,6 +33,7 @@
       title: 'Documentation & Advisory',
       desc: 'Provide guidance and assistance with business documentation and regulatory requirements where needed.',
       cta: 'Ask About Compliance',
+      href: 'contact.html?interest=Seek%20regulatory%20or%20documentation%20guidance',
       items: [
         'Regulatory and compliance orientation',
         'Import/export documentation support',
@@ -66,7 +69,10 @@
     if (badge) badge.textContent = d.badge;
     if (title) title.textContent = d.title;
     if (desc) desc.textContent = d.desc;
-    if (cta) cta.textContent = d.cta;
+    if (cta) {
+      cta.textContent = d.cta;
+      cta.setAttribute('href', d.href);
+    }
     if (list) {
       list.innerHTML = '';
       d.items.forEach(function (txt) {
