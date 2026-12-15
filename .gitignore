@@ -1,0 +1,18 @@
+# Environment & future PHP config secrets
+.env
+.env.*
+php/config/*.php
+
+# Internal planning, client revisions & sensitive company documentation
+ensure.md
+PLAN.md
+full_knowledge.md
+revisions.md
+MIROLEX_TECHNICAL_STABILITY_AND_QUALITY_GUIDELINES.md
+
+# Logs, caches & OS artifacts
+debug.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
