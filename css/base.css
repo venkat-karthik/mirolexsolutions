@@ -17,7 +17,19 @@ body {
   background: transparent;
   color: #f3f5f6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html.nav-locked {
+  overflow: hidden;
+}
+
+html.nav-locked body {
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
 }
 
 body.subpage {
@@ -250,7 +262,11 @@ nav .q:active {
 
 .nav-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  overscroll-behavior: contain;
   background: rgba(4, 15, 28, 0.62);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -270,8 +286,9 @@ nav .q:active {
   position: fixed;
   top: 0;
   right: 0;
-  bottom: 0;
+  height: 100dvh;
   width: min(320px, 86vw);
+  overscroll-behavior: contain;
   background: #071a2e;
   color: #f3f6fa;
   border-left: 1px solid rgba(255, 255, 255, 0.14);
@@ -519,6 +536,35 @@ footer#foot .f2 {
 .fc a:hover {
   color: var(--box);
 }
+
+.fc-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.fc-arr {
+  flex-shrink: 0;
+  opacity: 0.92;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.fc-arr-tip {
+  filter: drop-shadow(0 0 5px rgba(255, 90, 31, 0.85)) drop-shadow(0 0 10px rgba(255, 154, 60, 0.6));
+  animation: fcTipGlow 2.4s ease-in-out infinite alternate;
+}
+
+.fc-nav a:hover .fc-arr {
+  transform: translateX(4px);
+  opacity: 1;
+}
+
+@keyframes fcTipGlow {
+  0% { filter: drop-shadow(0 0 4px rgba(255, 90, 31, 0.65)) drop-shadow(0 0 8px rgba(255, 154, 60, 0.35)); }
+  100% { filter: drop-shadow(0 0 7px rgba(255, 90, 31, 1)) drop-shadow(0 0 14px rgba(255, 170, 80, 0.85)); }
+}
+
 
 footer#foot .fc a[href^="mailto:"] {
   overflow-wrap: normal;

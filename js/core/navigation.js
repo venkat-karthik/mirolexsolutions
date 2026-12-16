@@ -78,6 +78,7 @@
   var closeBtn = document.getElementById('nav-close');
   var isOpen = false;
   var prevFocus = null;
+  var lockScrollY = 0;
 
   function setDrawer(open) {
     if (!drawer || !backdrop || !toggle || open === isOpen) return;
@@ -85,9 +86,11 @@
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
       prevFocus = document.activeElement;
+      lockScrollY = window.scrollY || window.pageYOffset || 0;
       backdrop.hidden = false;
       drawer.hidden = false;
-      document.body.style.overflow = 'hidden';
+      document.body.style.top = -lockScrollY + 'px';
+      document.documentElement.classList.add('nav-locked');
       requestAnimationFrame(function () {
         backdrop.classList.add('open');
         drawer.classList.add('open');
@@ -96,7 +99,9 @@
     } else {
       backdrop.classList.remove('open');
       drawer.classList.remove('open');
-      document.body.style.overflow = '';
+      document.documentElement.classList.remove('nav-locked');
+      document.body.style.top = '';
+      window.scrollTo({ top: lockScrollY, left: 0, behavior: 'auto' });
       setTimeout(function () {
         if (!isOpen) {
           backdrop.hidden = true;
