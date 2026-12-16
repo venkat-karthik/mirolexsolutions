@@ -209,11 +209,15 @@
 }
 
 @media (max-width: 600px) {
-  .corridor-strip { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
-  .corridor-pill { padding: 0.75rem 0.85rem; }
-  .corridor-pill strong { font-size: 0.88rem; }
+  .corridor-strip { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .corridor-pill { padding: 0.72rem 0.85rem; border-radius: 12px; }
+  .corridor-pill strong { font-size: 0.86rem; }
   .corridor-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -4vw 1rem; padding: 0 4vw; }
   .corridor-controls::-webkit-scrollbar { display: none; }
-  .corridor-btn { flex: none; padding: 0.52rem 0.9rem; font-size: 0.82rem; }
+  .corridor-btn { flex: none; padding: 0.5rem 0.88rem; font-size: 0.8rem; }
+  .map-board { border-radius: 16px; }
   .map-board .pt text { font-size: 72px; paint-order: stroke; stroke: #071a2e; stroke-width: 14px; stroke-linejoin: round; }
+  .overview-item { padding: 0.75rem 0.85rem; border-radius: 12px; }
+  .overview-item strong { font-size: 0.88rem; }
+  .overview-item span { font-size: 0.8rem; }
 }

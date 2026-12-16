@@ -205,10 +205,20 @@
   .sub-hero-actions {
     gap: 0.6rem;
   }
+  .sub-hero-in { gap: 1.25rem; }
+  .sub-hero h1 { font-size: clamp(1.72rem, 7vw, 2.2rem); max-width: none; }
+  .sub-hero-lead { font-size: 0.92rem; margin-top: 0.75rem; }
   .sub-hero-actions .btn {
     padding: 0.78rem 1.2rem;
     font-size: 0.84rem;
   }
+  .section-head { margin-bottom: 1.35rem; }
+  .section-head h2 { font-size: clamp(1.48rem, 6.2vw, 1.9rem); }
+  body.subpage .pc { padding: 1.15rem; border-radius: 16px; }
+  body.subpage .pc h3 { font-size: 1.14rem; }
+  body.subpage .pc p, .two li { font-size: 0.88rem; line-height: 1.52; }
+  body.subpage .cta { padding: 1.85rem 1.2rem; border-radius: 20px; }
+  body.subpage .cta-actions .btn { width: 100%; text-align: center; }
 }
 
 @media (max-width: 520px) {
