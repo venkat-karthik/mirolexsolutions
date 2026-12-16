@@ -72,11 +72,19 @@
 
   window.addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
+    document.documentElement.style.setProperty('--anim-state', 'running');
+    if (typeof gsap !== 'undefined') gsap.globalTimeline.resume();
+    document.querySelectorAll('.rv,.rv2').forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.98) {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      }
+    });
     if (typeof ScrollTrigger !== 'undefined') {
-      ScrollTrigger.getAll().forEach(function (t) { t.kill(); });
+      ScrollTrigger.refresh(true);
+      ScrollTrigger.update();
     }
-    initialized = false;
-    setTimeout(init, 0);
+    if (window.MirolexNav && window.MirolexNav.check) window.MirolexNav.check();
   });
 
   document.addEventListener('visibilitychange', function () {

@@ -108,8 +108,23 @@
   flex-direction: column;
   justify-content: space-between;
   background: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  box-shadow: var(--shadow-md);
+  border: 1.5px solid rgba(255, 90, 31, 0.35);
+  border-top: 4px solid var(--box);
+  box-shadow: 0 22px 54px rgba(255, 90, 31, 0.14), var(--shadow-md);
+}
+.fcard h3::before {
+  content: "Quick Enquiry";
+  display: inline-block;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  padding: 0.22rem 0.65rem;
+  border-radius: 99px;
+  background: rgba(255, 90, 31, 0.16);
+  color: var(--box);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .fcard h3 { font-size: 1.55rem; margin-bottom: 0.35rem; }
@@ -219,10 +234,11 @@
   font-weight: 500;
   color: var(--box);
   flex-shrink: 0;
+  transition: transform 0.25s ease;
 }
 
-.faq details[open] summary::after { content: "−"; }
-.faq p { margin-top: 0.6rem; color: var(--text-body); line-height: 1.55; max-width: 70ch; }
+.faq details[open] summary::after { content: "−"; transform: rotate(180deg); }
+.faq p { margin-top: 0.6rem; color: var(--text-body); line-height: 1.55; max-width: 70ch; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), opacity 0.25s ease; }
 
 @media (max-width: 800px) {
   .r2c { grid-template-columns: 1fr; }

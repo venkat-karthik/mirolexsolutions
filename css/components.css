@@ -473,6 +473,8 @@ body.subpage .pc p {
 
 /* ── Subpage CTA Banner ───────────────────────────────────────────────── */
 body.subpage .cta {
+  position: relative;
+  overflow: hidden;
   margin-top: 0;
   box-shadow: var(--shadow-lg);
   text-align: center;
@@ -537,6 +539,27 @@ body.subpage .cta .btn.ghost:hover,
   border-color: #ffffff;
 }
 
+
+.cta-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.cta-orbit rect {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.35 5.65;
+  animation: ctaOrbit 10s linear infinite;
+}
+.cta-dots-dark .cta-orbit rect { stroke: rgba(7, 26, 46, 0.78); }
+.cta-dots-light .cta-orbit rect { stroke: rgba(255, 255, 255, 0.92); }
+@keyframes ctaOrbit { to { stroke-dashoffset: -120; } }
+body.subpage .cta > :not(.cta-orbit) { position: relative; z-index: 2; }
+
 /* ── Industries Tile Grid ─────────────────────────────────────────────── */
 .ind-grid {
   display: grid;
@@ -572,8 +595,16 @@ body.subpage .cta .btn.ghost:hover,
 .ind-tile::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent 32%, rgba(5, 16, 30, 0.88));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  background: linear-gradient(180deg, rgba(6, 20, 36, 0) 0%, rgba(6, 20, 36, 0.76) 32%, rgba(6, 20, 36, 0.94) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 34%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 34%);
+  pointer-events: none;
 }
 
 .ind-tile-tx {

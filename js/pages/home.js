@@ -41,7 +41,7 @@
   } else if (!reduce) {
     gsap.set('.hcopy', { opacity: 1, y: 0 });
     gsap.set('.hero-cards .hc', { opacity: 1 });
-    gsap.timeline({ scrollTrigger: { trigger: '.hm', start: 'top 95%', end: 'top 50%', scrub: 0.6 }, defaults: { ease: 'none' } })
+    gsap.timeline({ scrollTrigger: { trigger: '.hm', start: 'top 55%', end: 'top 22%', scrub: 0.6 }, defaults: { ease: 'none' } })
       .to('.l i', { yPercent: 0, stagger: 0.04, duration: 0.35, ease: 'power3.out' }, 0)
       .to('.hbar', { scaleX: 1, duration: 0.3 }, 0.25)
       .to('.hsub', { opacity: 1, y: 0, duration: 0.3 }, 0.35);
@@ -314,10 +314,53 @@
   }
   bgShift('#bgfx .b1', 0, '#flow', 'top 70%', 'bottom 40%');
   bgShift('#bgfx .b2', 1, '#flow', 'top 70%', 'bottom 40%');
-  bgShift('#bgfx .shade', 0.48, '#intro', 'top 95%', 'top 30%');
+  bgShift('#bgfx .shade', 0.48, '#intro', 'top 75%', 'top 20%');
   bgShift('#bgfx .shade', 0.62, '#story', 'top 95%', 'top 30%', true);
   bgShift('#bgfx .shade', 0.58, '#markets-preview', 'top 90%', 'top 30%', true);
   bgShift('#bgfx .shade', 0.56, '#work', 'top 90%', 'top 30%', true);
+
+
+  /* ── Mobile Swipe Dots for Route & Global Footprint Sliders ────────── */
+  function initSwipeDots(trackSel, cardSel, dotsId, label) {
+    var track = document.querySelector(trackSel);
+    var dotsEl = document.getElementById(dotsId);
+    if (!track || !dotsEl) return;
+    var cards = Array.prototype.slice.call(track.querySelectorAll(cardSel));
+    if (!cards.length) return;
+    var dots = [];
+    cards.forEach(function (card, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'swipe-dot' + (idx === 0 ? ' is-active' : '');
+      b.setAttribute('aria-label', 'Show ' + label + ' ' + (idx + 1) + ' of ' + cards.length);
+      b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+      dotsEl.appendChild(b);
+      dots.push(b);
+    });
+    function sync() {
+      var sl = track.scrollLeft;
+      var best = 0;
+      var bestD = Infinity;
+      cards.forEach(function (c, i) {
+        var d = Math.abs((c.offsetLeft - track.offsetLeft) - sl);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('is-active', i === best);
+        dot.setAttribute('aria-pressed', i === best ? 'true' : 'false');
+      });
+    }
+    var st;
+    track.addEventListener('scroll', function () {
+      clearTimeout(st);
+      st = setTimeout(sync, 55);
+    }, { passive: true });
+  }
+  initSwipeDots('#route .cap', '.ci', 'route-dots', 'route card');
+  initSwipeDots('.mp-grid', '.mp-card', 'mp-dots', 'market card');
 
   /* ── Lifecycle Hook: Safe Pin Measurement & Bottom Reload Restore ──── */
   function safeRefresh() {

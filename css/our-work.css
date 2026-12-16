@@ -174,7 +174,10 @@ body.subpage .tg2 {
 }
 
 @media (max-width: 800px) {
-  .work-collage { display: none; }
+  .work-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  .wc-card { aspect-ratio: auto; height: 145px; border-radius: 14px; padding: 0.75rem; }
+  .wc-side { transform: none; }
+  .wc-meta strong { font-size: 0.85rem; }
   .tl { padding-left: 0; }
   .tl::before, .tli::before { display: none; }
   .tli { margin-bottom: 1.15rem; }

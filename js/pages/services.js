@@ -83,17 +83,34 @@
     }
   }
 
+  var currentPillar = 0;
+  var pillarTimer = null;
+
+  function startPillarTimer() {
+    clearInterval(pillarTimer);
+    pillarTimer = setInterval(function () {
+      currentPillar = (currentPillar + 1) % PILLARS.length;
+      setPillar(currentPillar);
+    }, 4000);
+  }
+
   pTabs.forEach(function (t) {
     t.addEventListener('click', function () {
-      setPillar(Number(t.getAttribute('data-pillar')));
+      currentPillar = Number(t.getAttribute('data-pillar')) || 0;
+      setPillar(currentPillar);
+      startPillarTimer();
     });
   });
 
   pBlades.forEach(function (b) {
     b.addEventListener('click', function () {
-      setPillar(Number(b.getAttribute('data-pillar')));
+      currentPillar = Number(b.getAttribute('data-pillar')) || 0;
+      setPillar(currentPillar);
+      startPillarTimer();
     });
   });
+
+  startPillarTimer();
 
   if (window.MirolexAnim) {
     window.MirolexAnim.batchReveal('.section-head,.step-card,.ind-tile,.ind-note');

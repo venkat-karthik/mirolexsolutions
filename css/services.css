@@ -293,16 +293,13 @@ body.subpage .hero-services .btn.ghost {
 
 @media (max-width: 600px) {
   .pillar-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    margin: 0 -4vw 0.9rem;
-    padding: 0 4vw;
-    gap: 0.45rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
   }
-  .pillar-tabs::-webkit-scrollbar { display: none; }
-  .pillar-tab { flex: none; padding: 0.5rem 0.88rem; font-size: 0.8rem; }
+  .pillar-tab { width: 100%; justify-content: flex-start; padding: 0.62rem 0.95rem; font-size: 0.84rem; }
   .pillar-spotlight { border-radius: 18px; }
   .pillar-media {
     aspect-ratio: auto;

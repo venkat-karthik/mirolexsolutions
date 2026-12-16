@@ -1,3 +1,5 @@
+
+.swipe-meta { display: none; }
 /* Mirolex Solutions — Consolidated responsive breakpoints & reduced-motion guardrails */
 
 @media (max-width: 1080px) {
@@ -127,7 +129,33 @@
 
 @media (max-width: 760px) {
   footer#foot .f2 {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  footer#foot .fc {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 0.95rem 1.05rem;
+  }
+  footer#foot .fc small {
+    color: #ff9a3c;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  footer#foot .fc p {
+    color: #b8cbe0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  footer#foot .fc a {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.22rem 0;
   }
 }
 
@@ -145,9 +173,9 @@
   }
   .ind-tile {
     aspect-ratio: auto;
-    height: 108px;
-    padding: 0.8rem;
-    border-radius: 14px;
+    height: 158px;
+    padding: 0.9rem;
+    border-radius: 16px;
   }
   .two li { padding-left: 1.2rem; }
   .two li::before { width: 7px; height: 7px; top: 0.55em; }
@@ -199,6 +227,7 @@
   body.subpage .pc p, .two li { font-size: 0.88rem; line-height: 1.52; }
   body.subpage .cta { padding: 1.85rem 1.2rem; border-radius: 20px; }
   body.subpage .cta-actions .btn { width: 100%; text-align: center; }
+  #route .swipe-meta, #markets-preview .swipe-meta { display: flex !important; }
 }
 
 @media (max-width: 520px) {
