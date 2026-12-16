@@ -174,25 +174,42 @@ body.subpage .tg2 {
 }
 
 @media (max-width: 800px) {
-  .work-collage { gap: 0.65rem; }
-  .wc-card { aspect-ratio: auto; height: 140px; border-radius: 14px; padding: 0.8rem; }
-  .wc-meta strong { font-size: 0.88rem; }
-  .tg2 .ti { aspect-ratio: auto !important; height: 185px !important; min-height: 185px !important; max-height: 200px !important; width: 100% !important; }
-  .tl { padding-left: 1.25rem; }
-  .tli { margin-bottom: 1.5rem; }
-  .tli::before {
-    left: calc(-1.25rem - 6px);
-    width: 15px;
-    height: 15px;
-    border-width: 3px;
-  }
-  .tx { padding: 1.15rem; }
-  .tx h3 { font-size: 1.22rem; }
-  .av { width: 42px; height: 42px; margin-bottom: 0.65rem; font-size: 0.9rem; }
-}
-@media (max-width: 600px) {
+  .work-collage { display: none; }
   .tl { padding-left: 0; }
   .tl::before, .tli::before { display: none; }
-  .tg2 .ti { height: 175px !important; min-height: 175px !important; }
-  .rq { padding: 0.85rem 1rem; font-size: 0.86rem; }
+  .tli { margin-bottom: 1.15rem; }
+  .tli:last-child { margin-bottom: 0; }
+  body.subpage .tg2 { grid-template-columns: 1fr; border-radius: 18px; }
+  .tg2 .ti {
+    aspect-ratio: auto !important;
+    height: 165px !important;
+    min-height: 165px !important;
+    max-height: 165px !important;
+    width: 100% !important;
+  }
+  .tx { padding: 1.1rem 1.15rem 1.25rem; }
+  .proj-meta { margin-bottom: 0.55rem; }
+  .tx h3 { font-size: 1.18rem; line-height: 1.22; margin-bottom: 0.25rem; }
+  .lb { margin: 0.75rem 0 0.18rem; font-size: 0.68rem; }
+  .tx p { font-size: 0.88rem; line-height: 1.5; }
+  .pg3 { grid-template-columns: 1fr !important; gap: 0.75rem !important; }
+  .pg3 .pc {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 0.85rem;
+    row-gap: 0.15rem;
+    align-items: start;
+    padding: 1rem 1.1rem;
+  }
+  .pg3 .av {
+    grid-row: 1 / 4;
+    width: 44px;
+    height: 44px;
+    margin: 0.15rem 0 0;
+    font-size: 0.95rem;
+  }
+  .pg3 .chip { justify-self: start; margin-bottom: 0.3rem; }
+  .pg3 h3 { font-size: 1.05rem; margin-bottom: 0.15rem; }
+  .pg3 p { font-size: 0.85rem; line-height: 1.45; }
+  .pg3 .partner-role { grid-column: 2; font-size: 0.78rem; margin-top: 0.25rem; }
 }
