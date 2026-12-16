@@ -1,0 +1,229 @@
+/* Mirolex Solutions — Contact page styles (contact.html) */
+
+.hero-contact {
+  min-height: 0 !important;
+  padding: clamp(98px, 12vh, 126px) 4vw clamp(2.2rem, 4.5vh, 3.2rem);
+}
+
+.hero-contact .sub-hero-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(20, 98, 186, 0.1) 60%, rgba(7, 26, 46, 0.36) 100%);
+}
+
+[data-theme="dark"] .hero-contact .sub-hero-scrim {
+  background: linear-gradient(180deg, rgba(7, 26, 46, 0.5) 0%, rgba(7, 26, 46, 0.85) 100%);
+}
+
+.hero-contact-in {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+}
+
+.hero-contact h1 { max-width: 22ch; }
+
+.contact-chips {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.contact-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 99px;
+  font-size: 0.84rem;
+  background: rgba(255, 255, 255, 0.86);
+  color: #071a2e;
+  border: 1px solid rgba(7, 26, 46, 0.14);
+  box-shadow: 0 6px 18px rgba(7, 26, 46, 0.08);
+}
+
+.contact-chips strong {
+  color: var(--box);
+  font-weight: 800;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+[data-theme="dark"] .contact-chips span {
+  background: rgba(13, 35, 59, 0.85);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Split Enquiry Desk */
+.cg {
+  display: grid;
+  grid-template-columns: 0.9fr 1.15fr;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  align-items: stretch;
+}
+
+.cg > *,
+.acts > *,
+.r2c > *,
+.cf3 label {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.acts {
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+}
+
+.act {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  border-radius: 18px;
+  font-weight: 650;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  color: var(--text-main);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.act span { min-width: 0; overflow-wrap: anywhere; }
+.act:hover { transform: translateX(6px); border-color: var(--surface-border-strong); box-shadow: var(--shadow-md); }
+.act small { display: block; font-weight: 400; color: var(--text-muted); margin-top: 0.2rem; font-size: 0.85rem; }
+.act em { font-style: normal; font-size: 0.8rem; opacity: 0.8; }
+
+.act.w2 { background: #25d366; color: #052818; border: 0; }
+.act.w2 small { color: #093b24; }
+.act.bk { background: var(--box); color: #ffffff; border: 0; }
+.act.bk small { color: #ffe9e0; }
+
+/* Enquiry Form Card */
+.fcard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  box-shadow: var(--shadow-md);
+}
+
+.fcard h3 { font-size: 1.55rem; margin-bottom: 0.35rem; }
+.fsub { margin: 0 0 1.4rem !important; font-size: 0.92rem !important; color: var(--text-body) !important; }
+
+.cf { display: grid; gap: 0.9rem; }
+.cf3 { max-width: none; gap: 1.1rem; }
+.r2c { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+
+.cf label {
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.cf3 input,
+.cf3 select,
+.cf3 textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid var(--surface-border-strong);
+  border-radius: 10px;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.8rem 0.95rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cf3 input::placeholder,
+.cf3 textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.cf3 input:focus,
+.cf3 select:focus,
+.cf3 textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.13);
+  border-color: var(--box);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.2);
+}
+
+.cf3 select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d6e2ef' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 14px;
+  padding-right: 2.3rem;
+  cursor: pointer;
+}
+
+.cf3 textarea { resize: vertical; }
+.cf option { background: #0e2844; color: #ffffff; }
+
+.factions { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; margin-top: 0.3rem; }
+.factions .btn { padding: 0.9rem 1.6rem; font-size: 0.9rem; font-weight: 700; border: 0; cursor: pointer; }
+
+.btn-wa {
+  background: #25d366;
+  color: #06281a;
+  border: 0;
+  border-radius: 99px;
+  padding: 0.9rem 1.5rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-wa:hover { transform: scale(1.04); filter: brightness(1.06); }
+
+.ok { margin-top: 1rem; font-size: 0.85rem; font-weight: 600; color: #4ee3b4; }
+
+/* FAQ Accordion */
+.faq details {
+  border-top: 1px solid var(--surface-border);
+  padding: 1.15rem 0;
+}
+
+.faq details:first-child { border-top: 0; padding-top: 0.2rem; }
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--box);
+  flex-shrink: 0;
+}
+
+.faq details[open] summary::after { content: "−"; }
+.faq p { margin-top: 0.6rem; color: var(--text-body); line-height: 1.55; max-width: 70ch; }
+
+@media (max-width: 800px) {
+  .r2c { grid-template-columns: 1fr; }
+}

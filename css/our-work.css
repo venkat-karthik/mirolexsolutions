@@ -1,0 +1,184 @@
+/* Mirolex Solutions — Our Work page styles (our-work.html) */
+
+.hero-work .sub-hero-sky {
+  background-image: var(--foot);
+  background-position: center 45%;
+  opacity: 0.9;
+}
+
+.hero-work .sub-hero-clouds { opacity: 0.16; }
+
+.hero-work .sub-hero-scrim {
+  background: linear-gradient(125deg, rgba(7, 26, 46, 0.86) 0%, rgba(7, 26, 46, 0.62) 55%, rgba(7, 26, 46, 0.82) 100%);
+}
+
+.hero-work .ey-pill {
+  background: rgba(47, 214, 164, 0.18);
+  color: #67edc2;
+  border-color: rgba(47, 214, 164, 0.34);
+}
+
+.hero-work .btn:not(.ghost) {
+  background: var(--box);
+  color: #ffffff;
+}
+
+.hero-work .btn:not(.ghost):hover {
+  background: #ff733f;
+}
+
+.hero-work-in {
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+}
+
+.work-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 0.9rem;
+  align-items: end;
+}
+
+.wc-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.wc-side {
+  aspect-ratio: 3 / 4;
+  transform: translateY(-14px);
+}
+
+.wc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 38%, rgba(5, 16, 30, 0.9) 100%);
+}
+
+.wc-meta { position: relative; z-index: 2; color: #ffffff; }
+.wc-meta .chip { margin-bottom: 0.45rem; }
+.wc-meta strong { display: block; font-size: 0.98rem; line-height: 1.25; }
+
+/* Editorial Case-Study Timeline */
+.tl {
+  position: relative;
+  padding-left: clamp(1.6rem, 4vw, 3.4rem);
+}
+
+.tl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(var(--teal), var(--box), rgba(100, 120, 145, 0.3));
+}
+
+.tli {
+  position: relative;
+  margin-bottom: 4vh;
+}
+
+.tli::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * clamp(1.6rem, 4vw, 3.4rem) - 8px);
+  top: 1.6rem;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #ff9a3c;
+  border: 4px solid #071a2e;
+}
+
+body.subpage .tg2 {
+  display: grid;
+  grid-template-columns: 0.95fr 1.35fr;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ti {
+  aspect-ratio: 4 / 3;
+  min-height: 270px;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.tx { padding: clamp(1.3rem, 2.6vw, 2.4rem); }
+.tx h3 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); margin-bottom: 0.4rem; }
+
+.proj-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.proj-meta .chip { margin-bottom: 0; }
+
+.proj-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.lb {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff9a3c;
+  margin: 1rem 0 0.25rem;
+  font-weight: 700;
+}
+
+.av {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9a3c, #2fd6a4);
+  color: #06281a;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.partner-role {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.45rem;
+}
+
+@media (max-width: 960px) {
+  .wc-side { transform: none; }
+}
+
+@media (max-width: 800px) {
+  .tl { padding-left: 1.35rem; }
+  .tli::before {
+    left: calc(-1.35rem - 8px);
+    width: 15px;
+    height: 15px;
+    border-width: 3px;
+  }
+}

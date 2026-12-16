@@ -1,0 +1,85 @@
+/* Mirolex Solutions — design tokens, z-index scale & shared image variables */
+:root {
+  --navy: #071a2e;
+  --fog: #eef1f3;
+  --ink: #0a1624;
+  --box: #ff5a1f;
+  --box-hover: #e24b14;
+  --teal: #14b88a;
+  --teal-bright: #2fd6a4;
+  --blue: #1a5fc9;
+
+  /* Semantic theme surfaces (Light mode default) */
+  --surface-page: #f5f8fc;
+  --surface-alt: #ebf1f8;
+  --surface-card: #ffffff;
+  --surface-card-soft: rgba(255, 255, 255, 0.88);
+  --surface-border: rgba(10, 30, 58, 0.11);
+  --surface-border-strong: rgba(10, 30, 58, 0.2);
+  --text-main: #0a1624;
+  --text-body: #32465b;
+  --text-muted: #5a6f85;
+  --shadow-sm: 0 6px 20px rgba(8, 28, 56, 0.06);
+  --shadow-md: 0 16px 40px rgba(8, 28, 56, 0.09);
+  --shadow-lg: 0 24px 60px rgba(8, 28, 56, 0.13);
+
+  /* Z-index scale */
+  --z-bg: -1;
+  --z-base: 1;
+  --z-floating: 10;
+  --z-header: 200;
+  --z-backdrop: 300;
+  --z-drawer: 350;
+  --z-chat: 400;
+  --z-chat-panel: 410;
+
+  /* Cloud sprite aspect ratio (cld.webp is 2800x700) */
+  --r: 4;
+
+  color-scheme: light;
+
+  /* Verified WebP assets in images/ */
+  --skyb: url(../images/skyb.webp);
+  --skys: url(../images/skys.webp);
+  --cld: url(../images/cld.webp);
+  --b1: url(../images/b1.webp);
+  --b2: url(../images/b2.webp);
+  --b3: url(../images/b3.webp);
+  --g1: url(../images/g1.webp);
+  --g2: url(../images/g2.webp);
+  --g3: url(../images/g3.webp);
+  --g4: url(../images/g4.webp);
+  --s1: url(../images/s1.webp);
+  --s2: url(../images/s2.webp);
+  --s3: url(../images/s3.webp);
+  --s4: url(../images/s4.webp);
+  --hin: url(../images/hin.webp);
+  --har: url(../images/har.webp);
+  --hmy: url(../images/hmy.webp);
+  --hca: url(../images/hca.webp);
+  --imp: url(../images/imp.webp);
+  --exp: url(../images/exp.webp);
+  --frt: url(../images/frt.webp);
+  --foot: url(../images/foot.webp);
+  --mapi: url(../images/mapi.webp);
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #071a2e;
+  --surface-alt: #0b223a;
+  --surface-card: #0e2844;
+  --surface-card-soft: rgba(13, 34, 56, 0.88);
+  --surface-border: rgba(255, 255, 255, 0.13);
+  --surface-border-strong: rgba(255, 255, 255, 0.24);
+  --text-main: #f3f6fa;
+  --text-body: #d3dfec;
+  --text-muted: #98aec4;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.45);
+}
