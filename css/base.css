@@ -22,6 +22,7 @@ body {
 
 html.nav-locked {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 html.nav-locked body {
@@ -262,11 +263,12 @@ nav .q:active {
 
 .nav-backdrop {
   position: fixed;
-  top: 0;
+  top: -15vh;
   left: 0;
   right: 0;
-  height: 100dvh;
-  overscroll-behavior: contain;
+  bottom: -20vh;
+  touch-action: none;
+  overscroll-behavior: none;
   background: rgba(4, 15, 28, 0.62);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -286,7 +288,8 @@ nav .q:active {
   position: fixed;
   top: 0;
   right: 0;
-  height: 100dvh;
+  bottom: 0;
+  min-height: 100lvh;
   width: min(320px, 86vw);
   overscroll-behavior: contain;
   background: #071a2e;
@@ -309,6 +312,8 @@ nav .q:active {
 .nav-drawer.open {
   transform: translateX(0);
 }
+
+
 
 .nav-drawer-head {
   display: flex;
