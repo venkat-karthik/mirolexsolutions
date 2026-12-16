@@ -209,32 +209,29 @@
 }
 
 @media (max-width: 600px) {
-  .hero-markets-in { gap: 1.15rem; }
+  .hero-markets-in { gap: 1.1rem; }
   .corridor-strip { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
   .corridor-pill { padding: 0.68rem 0.8rem; border-radius: 12px; }
   .corridor-pill span { font-size: 0.65rem; }
   .corridor-pill strong { font-size: 0.84rem; }
   .corridor-controls {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    margin: 0 -4vw 0.85rem;
-    padding: 0 4vw;
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.45rem;
+    margin-bottom: 0.9rem;
   }
-  .corridor-controls::-webkit-scrollbar { display: none; }
-  .corridor-btn { flex: none; padding: 0.48rem 0.85rem; font-size: 0.78rem; }
-  .market-overview { gap: 0.85rem; }
+  .corridor-btn { padding: 0.46rem 0.82rem; font-size: 0.78rem; }
+  .market-overview { gap: 0.9rem; }
   .map-board { border-radius: 16px; }
   .map-board .pt text {
-    font-size: 74px;
+    font-size: 92px;
     paint-order: stroke;
     stroke: #071a2e;
-    stroke-width: 14px;
+    stroke-width: 18px;
     stroke-linejoin: round;
   }
-  .mg > .pc .mm { aspect-ratio: auto; height: 125px; margin-bottom: 0.75rem; }
+  body.subpage .mg { grid-template-columns: 1fr; gap: 0.85rem; }
+  .mg > .pc .mm { aspect-ratio: 16 / 9; height: auto; max-height: 150px; margin-bottom: 0.75rem; }
   .overview-item { padding: 0.72rem 0.85rem; border-radius: 12px; }
   .overview-item strong { font-size: 0.86rem; }
   .overview-item span { font-size: 0.78rem; line-height: 1.4; }

@@ -90,37 +90,13 @@
 }
 
 @media (max-width: 768px) {
-  body.subpage .band-dusk {
-    overflow-x: clip;
-  }
   body.subpage .mg {
-    display: flex !important;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: visible;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 4vw;
-    gap: 0.9rem;
-    margin: 0 -4vw;
-    padding: 0.35rem 4vw 1rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  body.subpage .mg::-webkit-scrollbar {
-    display: none;
-  }
-  body.subpage .mg > .pc {
-    flex: 0 0 79vw;
-    max-width: 340px;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
   }
   .swipe-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 0.25rem;
+    display: none !important;
   }
   .swipe-dots {
     display: flex;
