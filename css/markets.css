@@ -206,6 +206,7 @@
 
 @media (max-width: 960px) {
   .corridor-strip { grid-template-columns: repeat(2, 1fr); }
+  .market-overview { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
