@@ -1087,88 +1087,89 @@
 
 @media (max-width: 900px) {
   .cl2 { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
-  .row { flex-direction: column; align-items: flex-start; justify-content: center; min-height: auto; padding: 2.8rem 5vw; gap: 1rem; }
+  .row { flex-direction: column; align-items: flex-start; justify-content: center; min-height: auto; padding: 2.2rem 5vw; gap: 0.75rem; }
+  .row h3 { order: -1; font-size: clamp(1.9rem, 7vw, 2.5rem); }
+  .row p { max-width: 100%; }
 }
 
 @media (max-width: 800px) {
   #hero {
     height: auto !important;
     min-height: 0 !important;
-    padding-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
   }
   .hcopy {
     position: relative !important;
     top: auto !important;
-    padding: clamp(92px, 13vh, 118px) 5vw 0 !important;
+    padding: clamp(86px, 12vh, 110px) 4vw 0 !important;
   }
+  .hcopy h1 { font-size: clamp(1.85rem, 6.8vw, 2.6rem); line-height: 1.08; }
+  .hcopy p { font-size: 0.94rem; line-height: 1.55; margin: 0.85rem auto 1.25rem; }
   .hero-cards {
     position: relative !important;
     inset: auto !important;
-    display: block !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.55rem;
     width: 100%;
-    max-width: 460px;
-    height: clamp(165px, 24vh, 210px);
+    max-width: 520px;
+    height: auto !important;
     margin: 1.2rem auto 0;
-    padding: 0;
+    padding: 0 4vw;
     pointer-events: none;
   }
   .hero-cards .hc {
     display: block !important;
-    position: absolute !important;
-    width: clamp(66px, 17vw, 88px) !important;
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
     aspect-ratio: 3 / 4;
-    border-radius: 10px;
-    box-shadow: 0 14px 30px rgba(8, 30, 70, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 12px 26px rgba(8, 30, 70, 0.32);
     animation: none !important;
   }
-  .hero-cards .hc:nth-of-type(1) { left: 5% !important; right: auto !important; top: 4px !important; }
-  .hero-cards .hc:nth-of-type(2) { left: 27% !important; right: auto !important; top: 42px !important; }
-  .hero-cards .hc:nth-of-type(3) { right: 5% !important; left: auto !important; top: 6px !important; }
-  .hero-cards .hc:nth-of-type(4) { right: 27% !important; left: auto !important; top: 44px !important; }
-  .hero-cards .hc i {
-    animation: hcInnerFloat 4.2s ease-in-out infinite alternate;
-    animation-play-state: var(--anim-state, running);
-  }
-  .hero-cards .hc:nth-of-type(2) i { animation-delay: -1.4s; }
-  .hero-cards .hc:nth-of-type(3) i { animation-delay: -2.8s; }
-  .hero-cards .hc:nth-of-type(4) i { animation-delay: -0.7s; }
-  @keyframes hcInnerFloat {
-    0% { transform: scale(1.06) translateY(2px); }
-    100% { transform: scale(1.06) translateY(-7px); }
-  }
+  .hero-cards .hc:nth-of-type(2),
+  .hero-cards .hc:nth-of-type(4) { transform: translateY(8px); }
   .hm {
     display: flex !important;
     position: relative !important;
     inset: auto !important;
-    padding: 1.6rem 4vw 1.8rem;
+    padding: 1.5rem 4vw 1.1rem;
     background: none !important;
   }
-  .hl { font-size: clamp(2.4rem, 13vw, 4.4rem) !important; }
-  .hbar { width: min(52vw, 280px) !important; }
-  .hsub span { font-size: 0.85rem; padding: 0.42rem 0.95rem; }
+  .hl { font-size: clamp(2.2rem, 12.5vw, 4rem) !important; }
+  .hbar { width: min(50vw, 240px) !important; }
+  .hsub span { font-size: 0.84rem; padding: 0.42rem 0.9rem; }
 
   #story {
     height: auto !important;
     min-height: 0 !important;
-    padding: clamp(5.5rem, 11vh, 7rem) 4vw clamp(3rem, 6vh, 4.5rem) !important;
-    gap: 1.5rem !important;
+    padding: 3rem 4vw !important;
+    gap: 1.25rem !important;
     scroll-margin-top: 76px;
   }
   #story .doors {
     height: auto !important;
     display: grid !important;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.75rem;
   }
   #story .door {
     width: 100% !important;
     height: auto !important;
     aspect-ratio: 4 / 3;
-    min-height: 135px;
+    min-height: 130px;
+    border-radius: 14px;
   }
   .cl2 { grid-template-columns: 1fr; }
+  #clarity { padding: 3rem 4vw !important; }
+  #how { padding: 3rem 0 !important; }
+  #how h2 { text-align: left; margin-bottom: 1.5rem; }
 
-  #flow { padding: clamp(3.5rem, 7vh, 5rem) 4vw !important; }
+  #flow { padding: 3rem 4vw !important; }
   #flow .ln {
     display: block !important;
     left: 10px !important;
@@ -1184,10 +1185,10 @@
   #flow .stp {
     position: relative;
     grid-template-columns: 1fr !important;
-    gap: 1.8rem !important;
+    gap: 1.25rem !important;
     padding-top: 0 !important;
   }
-  #flow .stp > div { position: relative; padding-left: 2.3rem; opacity: 0.32; }
+  #flow .stp > div { position: relative; padding-left: 2.3rem; opacity: 1 !important; }
   #flow .stp > div::before {
     content: "";
     position: absolute;
@@ -1197,16 +1198,16 @@
     height: 13px;
     border-radius: 50%;
     background: #0a2238;
-    border: 2.5px solid rgba(255, 154, 60, 0.7);
+    border: 2.5px solid rgba(255, 154, 60, 0.85);
   }
 
   #route {
     display: flex !important;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
     height: auto !important;
     min-height: 0 !important;
-    padding: 4.5rem 4vw 3.5rem !important;
+    padding: 3rem 4vw !important;
   }
   #route h2 { position: relative !important; top: auto !important; left: auto !important; margin: 0 !important; }
   #route .lg {
@@ -1230,6 +1231,14 @@
     transform: none !important;
     margin: 0 !important;
   }
+  #route .rt { stroke-width: 14px; }
+  #route .pt text {
+    font-size: 72px;
+    paint-order: stroke;
+    stroke: #071a2e;
+    stroke-width: 14px;
+    stroke-linejoin: round;
+  }
   #route .cap {
     position: relative !important;
     left: auto !important;
@@ -1246,16 +1255,77 @@
 }
 
 @media (max-width: 600px) {
-  #story .doors { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-  #story .door { min-height: 150px; }
-  #route .cap { grid-template-columns: 1fr; }
-  #cards .track { grid-template-columns: 1fr; }
-  #cards .card { height: 245px; min-height: 225px; }
-  .mp-grid { grid-template-columns: 1fr; }
-  #work .posts { grid-template-columns: 1fr !important; gap: 1.6rem !important; }
+  .hcopy-actions, .sub-hero-actions { gap: 0.6rem; }
+  .hcopy .btn { padding: 0.78rem 1.25rem; font-size: 0.84rem; }
+  .row {
+    margin: 0 4vw 0.8rem;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    padding: 1.4rem 1.2rem;
+  }
+  .row:last-child { margin-bottom: 0; }
+  .row .bg { clip-path: inset(0) !important; }
+  #route .cap {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4vw;
+    gap: 0.75rem;
+    margin: 0 -4vw !important;
+    padding: 0 4vw 0.5rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  #route .cap::-webkit-scrollbar { display: none; }
+  #route .ci {
+    flex: 0 0 80vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  #cards { padding: 3rem 4vw; }
+  #cards .track { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+  #cards .card { height: auto; min-height: 205px; aspect-ratio: 4 / 5; border-radius: 16px; }
+  #cards .card div { left: 0.85rem; right: 0.85rem; bottom: 0.85rem; }
+  #cards .card h3 { font-size: 0.98rem; line-height: 1.2; }
+  #cards .card p {
+    font-size: 0.76rem;
+    line-height: 1.38;
+    margin-top: 0.3rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #cards .card a { font-size: 0.74rem; margin-top: 0.45rem; }
+  .mp-grid {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4vw;
+    gap: 0.8rem;
+    margin: 0 -4vw;
+    padding: 0.25rem 4vw 0.75rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mp-grid::-webkit-scrollbar { display: none; }
+  .mp-card {
+    flex: 0 0 78vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  #work { padding: 3rem 4vw !important; }
+  #work .posts { grid-template-columns: 1fr !important; gap: 1.4rem !important; }
   #work .post .ph { aspect-ratio: 16 / 9; height: auto !important; min-height: 165px !important; }
 }
 
 @media (max-width: 420px) {
   .hcopy h1 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .hero-cards { gap: 0.4rem; }
+  .hero-cards .hc { border-radius: 10px; }
+}
+
+@media (max-width: 360px) {
+  #cards .track { grid-template-columns: 1fr; }
+  #cards .card { aspect-ratio: 16 / 10; min-height: 185px; }
 }

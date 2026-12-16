@@ -226,4 +226,9 @@
 
 @media (max-width: 800px) {
   .r2c { grid-template-columns: 1fr; }
+  .contact-chips { gap: 0.45rem; }
+  .contact-chips span { font-size: 0.78rem; padding: 0.42rem 0.75rem; }
+  .act { padding: 1rem 1.1rem; border-radius: 14px; }
+  .cf3 input, .cf3 select, .cf3 textarea { font-size: 1rem; }
+  .faq summary { font-size: 0.96rem; }
 }

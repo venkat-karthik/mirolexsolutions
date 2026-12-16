@@ -40,16 +40,7 @@
       .to({}, { duration: 0.28 });
   } else if (!reduce) {
     gsap.set('.hcopy', { opacity: 1, y: 0 });
-    gsap.utils.toArray('.hero-cards .hc').forEach(function (c, i) {
-      gsap.fromTo(c, { y: 0, rotation: 0, scale: 1, opacity: 1 }, {
-        y: 58 + (i % 2) * 20,
-        rotation: i % 2 ? 7 : -7,
-        scale: 0.86,
-        opacity: 0.15,
-        ease: 'none',
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom 45%', scrub: 0.6 }
-      });
-    });
+    gsap.set('.hero-cards .hc', { opacity: 1 });
     gsap.timeline({ scrollTrigger: { trigger: '.hm', start: 'top 95%', end: 'top 50%', scrub: 0.6 }, defaults: { ease: 'none' } })
       .to('.l i', { yPercent: 0, stagger: 0.04, duration: 0.35, ease: 'power3.out' }, 0)
       .to('.hbar', { scaleX: 1, duration: 0.3 }, 0.25)
@@ -89,9 +80,7 @@
     } else {
       var fsMob = gsap.timeline({ scrollTrigger: { trigger: '.fl', start: 'top 76%', end: 'bottom 55%', scrub: 0.7 }, defaults: { ease: 'none' } });
       fsMob.to('.ln i', { scaleY: 1, duration: 1 }, 0).to('.ln u', { top: 'calc(100% - 22px)', duration: 1 }, 0);
-      gsap.utils.toArray('.stp > div').forEach(function (d) {
-        gsap.fromTo(d, { opacity: 0.32 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: d, start: 'top 78%', end: 'top 50%', scrub: 0.5 } });
-      });
+      gsap.set('.stp > div', { opacity: 1 });
     }
   } else {
     gsap.set('.stp > div', { opacity: 1 });

@@ -209,5 +209,11 @@
 }
 
 @media (max-width: 600px) {
-  .corridor-strip { grid-template-columns: 1fr; }
+  .corridor-strip { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .corridor-pill { padding: 0.75rem 0.85rem; }
+  .corridor-pill strong { font-size: 0.88rem; }
+  .corridor-controls { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -4vw 1rem; padding: 0 4vw; }
+  .corridor-controls::-webkit-scrollbar { display: none; }
+  .corridor-btn { flex: none; padding: 0.52rem 0.9rem; font-size: 0.82rem; }
+  .map-board .pt text { font-size: 72px; paint-order: stroke; stroke: #071a2e; stroke-width: 14px; stroke-linejoin: round; }
 }

@@ -196,6 +196,19 @@
     width: 100%;
     text-align: center;
   }
+  .sub-hero {
+    padding: 82px 4vw 1.85rem;
+  }
+  .band {
+    padding: 2.8rem 4vw;
+  }
+  .sub-hero-actions {
+    gap: 0.6rem;
+  }
+  .sub-hero-actions .btn {
+    padding: 0.78rem 1.2rem;
+    font-size: 0.84rem;
+  }
 }
 
 @media (max-width: 520px) {

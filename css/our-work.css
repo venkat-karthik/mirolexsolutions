@@ -174,11 +174,17 @@ body.subpage .tg2 {
 }
 
 @media (max-width: 800px) {
+  .work-collage { gap: 0.65rem; }
+  .wc-card { border-radius: 14px; padding: 0.75rem; }
+  .wc-meta strong { font-size: 0.88rem; }
   .tl { padding-left: 1.35rem; }
   .tli::before {
-    left: calc(-1.35rem - 8px);
+    left: calc(-1.35rem - 6px);
     width: 15px;
     height: 15px;
     border-width: 3px;
   }
+  .ti { min-height: 185px; aspect-ratio: 16 / 9; }
+  .tx { padding: 1.15rem; }
+  .av { width: 44px; height: 44px; margin-bottom: 0.75rem; }
 }
