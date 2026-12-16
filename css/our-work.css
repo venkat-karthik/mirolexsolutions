@@ -175,9 +175,9 @@ body.subpage .tg2 {
 
 @media (max-width: 800px) {
   .work-collage { gap: 0.65rem; }
-  .wc-card { aspect-ratio: 4 / 3; border-radius: 14px; padding: 0.8rem; }
+  .wc-card { aspect-ratio: auto; height: 140px; border-radius: 14px; padding: 0.8rem; }
   .wc-meta strong { font-size: 0.88rem; }
-  .tg2 .ti { aspect-ratio: 16 / 9 !important; min-height: 175px !important; height: auto !important; }
+  .tg2 .ti { aspect-ratio: auto !important; height: 185px !important; min-height: 185px !important; max-height: 200px !important; width: 100% !important; }
   .tl { padding-left: 1.25rem; }
   .tli { margin-bottom: 1.5rem; }
   .tli::before {
@@ -193,6 +193,6 @@ body.subpage .tg2 {
 @media (max-width: 600px) {
   .tl { padding-left: 0; }
   .tl::before, .tli::before { display: none; }
-  .tg2 .ti { min-height: 165px !important; }
+  .tg2 .ti { height: 175px !important; min-height: 175px !important; }
   .rq { padding: 0.85rem 1rem; font-size: 0.86rem; }
 }

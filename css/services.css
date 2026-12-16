@@ -289,14 +289,14 @@ body.subpage .hero-services .btn.ghost {
 
 @media (max-width: 600px) {
   .hero-blades { gap: 0.45rem; }
-  .hero-blade { aspect-ratio: 1 / 1.05; padding: 0.65rem 0.55rem; border-radius: 14px; }
+  .hero-blade { aspect-ratio: auto; height: 118px; padding: 0.65rem 0.55rem; border-radius: 14px; }
   .hero-blade span { font-size: 0.62rem; }
   .hero-blade strong { font-size: clamp(0.74rem, 3.2vw, 0.9rem); line-height: 1.15; overflow-wrap: anywhere; }
   .pillar-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin: 0 -4vw 1rem; padding: 0 4vw; }
   .pillar-tabs::-webkit-scrollbar { display: none; }
   .pillar-tab { flex: none; padding: 0.52rem 0.9rem; font-size: 0.82rem; }
   .pillar-spotlight { border-radius: 18px; }
-  .pillar-media { min-height: 175px; aspect-ratio: 16 / 9; }
+  .pillar-media { aspect-ratio: auto; height: 185px; min-height: 185px; max-height: 200px; }
   .pillar-copy { padding: 1.15rem; gap: 0.6rem; }
   .pillar-copy h3 { font-size: 1.25rem; }
   .pillar-copy p { font-size: 0.9rem; }

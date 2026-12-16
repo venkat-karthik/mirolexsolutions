@@ -1284,7 +1284,7 @@
   }
   #cards { padding: 3rem 4vw; }
   #cards .track { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
-  #cards .card { height: auto; min-height: 205px; aspect-ratio: 4 / 5; border-radius: 16px; }
+  #cards .card { height: 200px; min-height: 200px; aspect-ratio: auto; border-radius: 16px; }
   #cards .card div { left: 0.85rem; right: 0.85rem; bottom: 0.85rem; }
   #cards .card h3 { font-size: 0.98rem; line-height: 1.2; }
   #cards .card p {
@@ -1316,7 +1316,7 @@
   }
   #work { padding: 3rem 4vw !important; }
   #work .posts { grid-template-columns: 1fr !important; gap: 1.4rem !important; }
-  #work .post .ph { aspect-ratio: 16 / 9; height: auto !important; min-height: 165px !important; }
+  #work .post .ph { aspect-ratio: auto !important; height: 175px !important; min-height: 175px !important; }
 }
 
 @media (max-width: 420px) {

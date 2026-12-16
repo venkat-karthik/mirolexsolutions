@@ -216,6 +216,7 @@
   .corridor-controls::-webkit-scrollbar { display: none; }
   .corridor-btn { flex: none; padding: 0.5rem 0.88rem; font-size: 0.8rem; }
   .map-board { border-radius: 16px; }
+  .mg > .pc .mm { aspect-ratio: auto; height: 135px; }
   .map-board .pt text { font-size: 72px; paint-order: stroke; stroke: #071a2e; stroke-width: 14px; stroke-linejoin: round; }
   .overview-item { padding: 0.75rem 0.85rem; border-radius: 12px; }
   .overview-item strong { font-size: 0.88rem; }
